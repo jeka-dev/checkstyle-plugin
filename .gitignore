@@ -39,6 +39,6 @@ build/
 .DS_Store
 /jeka-output
 /.jeka-work
-/samples/sample-1/jeka-output/
-/samples/sample-1/.jeka-work/
-/samples/sample-1/.idea/output/
+/samples/*/jeka-output/
+/samples/*/.jeka-work/
+/samples/*/.idea/output/
