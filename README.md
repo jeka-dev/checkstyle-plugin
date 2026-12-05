@@ -8,14 +8,14 @@ Run [Checkstyle](https://checkstyle.org) on JeKa projects.
 The `checkstyle` KBean checks the main Java sources of a `project` (or of a `base`), prints the violations, writes XML
 and HTML reports, and fails the build when there are too many violations.
 
-*This plugin requires JeKa 0.11.74 or greater. Tested with JeKa 0.11.74.*
+*This plugin requires JeKa 0.11.75 or greater. Tested with JeKa 0.11.75.*
 
 ## How to Use
 
 Add the plugin and activate it in the *jeka.properties* file of your project:
 
 ```properties
-jeka.classpath=dev.jeka:checkstyle-plugin:0.11.74-0
+jeka.classpath=dev.jeka:checkstyle-plugin:0.11.75-0
 @checkstyle=on
 ```
 
@@ -151,7 +151,7 @@ class Build extends KBean {
   with 11 warnings; `jeka checkstyle: check failOnViolation=false` only prints them.
 
 The samples use the plugin classes of this repo: build them first with `./jeka base: pack` at the repo root. From a
-sample dir, run `../../jeka -Djeka.version=0.11.74 project: build` (the `jeka` script doesn't read the
+sample dir, run `../../jeka -Djeka.version=0.11.75 project: build` (the `jeka` script doesn't read the
 `jeka.version` of the repo root).
 
 ## Build this Repo
