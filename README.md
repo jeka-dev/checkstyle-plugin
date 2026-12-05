@@ -3,7 +3,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/checkstyle-plugin/main.yml?branch=master)](https://github.com/jeka-dev/checkstyle-plugin/actions/workflows/main.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/dev.jeka/checkstyle-plugin)](https://central.sonatype.com/artifact/dev.jeka/checkstyle-plugin)
 [![JeKa](https://img.shields.io/badge/JeKa-0.11.75-blue)](https://jeka.dev)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
+[![License](https://img.shields.io/github/license/jeka-dev/checkstyle-plugin)](LICENSE)
 
 Run [Checkstyle](https://checkstyle.org) on JeKa projects.
 
