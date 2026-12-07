@@ -1,0 +1,2 @@
+# KBeans provided by this plugin: JeKa 0.11.77+ finds only the KBeans declared here (jeka-dev/jeka#464)
+dev.jeka.plugins.checkstyle.CheckstyleKBean
