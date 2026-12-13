@@ -17,7 +17,7 @@ and HTML reports, and fails the build when there are too many violations.
 Add the plugin and activate it in the *jeka.properties* file of your project:
 
 ```properties
-jeka.classpath=dev.jeka:checkstyle-plugin:0.11.77-0
+jeka.classpath=dev.jeka:checkstyle-plugin:0.11.80-0
 @checkstyle=on
 ```
 
