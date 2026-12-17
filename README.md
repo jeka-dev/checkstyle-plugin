@@ -10,7 +10,7 @@ Run [Checkstyle](https://checkstyle.org) on JeKa projects.
 The `checkstyle` KBean checks the main Java sources of a `project` (or of a `base`), prints the violations, writes XML
 and HTML reports, and fails the build when there are too many violations.
 
-*This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.80.*
+*This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.83.*
 
 ## How to Use
 
