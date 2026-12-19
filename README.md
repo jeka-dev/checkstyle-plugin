@@ -98,7 +98,7 @@ Run `jeka checkstyle: --doc` for the KBean documentation.
 - **project** (`@project=on`, or a `src` dir): the main Java sources (`src/main/java` by default). Generated sources and
   test sources are not checked. The check is added to the project quality checks, run by `project: build` and
   `project: checkQuality`.
-- **base** (`@base=on`): the Java files of `jeka-src`, except those in dirs starting with `_` (as `_dev`), which are
+- **base** (`@jekasrc=on`): the Java files of `jeka-src`, except those in dirs starting with `_` (as `_dev`), which are
   not part of the application. A base has no quality-check phase: run `jeka checkstyle: check`.
 
 ### Reports
@@ -152,14 +152,14 @@ class Build extends KBean {
 - [samples/base-failing](samples/base-failing): a base with the default configuration. `jeka checkstyle: check` fails
   with 11 warnings; `jeka checkstyle: check failOnViolation=false` only prints them.
 
-The samples use the plugin classes of this repo: build them first with `./jeka base: pack` at the repo root. From a
+The samples use the plugin classes of this repo: build them first with `./jeka jekasrc: pack` at the repo root. From a
 sample dir, run `../../jeka -Djeka.version=0.11.80 project: build` (the `jeka` script doesn't read the
 `jeka.version` of the repo root).
 
 ## Build this Repo
 
 ```shell
-./jeka base: test pack
+./jeka jekasrc: test pack
 ```
 
 Tests downloading Checkstyle run only with the environment variable `JEKA_RUN_SLOW_TEST=true`, as on CI.

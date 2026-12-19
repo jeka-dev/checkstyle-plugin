@@ -25,8 +25,7 @@ import dev.jeka.core.api.file.JkPathTreeSet;
 import dev.jeka.core.api.java.JkJavaProcess;
 import dev.jeka.core.api.system.JkLog;
 import dev.jeka.core.api.system.JkProcResult;
-import dev.jeka.core.api.utils.JkUtilsString;
-import dev.jeka.core.tool.JkException;
+import dev.jeka.core.api.system.JkException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -110,7 +109,7 @@ public final class JkCheckstyle {
      * A blank value means {@link #DEFAULT_VERSION}.
      */
     public JkCheckstyle setVersion(@JkDepSuggest(versionOnly = true, hint = CHECKSTYLE_MODULE + ":") String version) {
-        this.version = JkUtilsString.isBlank(version) ? DEFAULT_VERSION : version.trim();
+        this.version = (version == null || version.isBlank()) ? DEFAULT_VERSION : version.trim();
         return this;
     }
 
@@ -120,7 +119,7 @@ public final class JkCheckstyle {
      * A blank value means {@value #CONVENTIONAL_CONFIG_FILE} when it exists, {@value #BUILT_IN_CONFIG} otherwise.
      */
     public JkCheckstyle setConfig(String config) {
-        this.config = JkUtilsString.isBlank(config) ? null : config.trim();
+        this.config = (config == null || config.isBlank()) ? null : config.trim();
         return this;
     }
 
@@ -185,7 +184,7 @@ public final class JkCheckstyle {
         if (upToDate) {
             JkLog.verbose("Sources, configuration and version unchanged: reuse Checkstyle report %s.", xmlReport);
         } else {
-            stamp.deleteIfExist();   // no stamp left if the run fails
+            stamp.deleteIfExists();   // no stamp left if the run fails
             launch(baseDir, workFilePrefix, files, configFile, configArg, configLabel, xmlReport);
             createParentDirs(stamp.get());
             stamp.write(checksum);
@@ -289,7 +288,7 @@ public final class JkCheckstyle {
         StringBuilder result = new StringBuilder();
         result.append(javaSources.checksum("SHA-256")).append('|').append(version).append('|').append(configArg);
         if (configFile != null) {
-            result.append('|').append(JkPathFile.of(configFile).getChecksum("SHA-256"));
+            result.append('|').append(JkPathFile.of(configFile).checksum("SHA-256"));
 
             // A config file in its own dir, as 'config/checkstyle', may refer to its siblings
             // (suppressions, headers) through '${config_loc}'. The base dir holds the outputs: not an input.

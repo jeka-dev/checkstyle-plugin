@@ -1,10 +1,9 @@
 package _dev.test;
 
+import dev.jeka.core.api.system.JkOs;
 import dev.jeka.core.api.system.JkLocator;
 import dev.jeka.core.api.system.JkProcResult;
 import dev.jeka.core.api.system.JkProcess;
-import dev.jeka.core.api.utils.JkUtilsString;
-import dev.jeka.core.api.utils.JkUtilsSystem;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -33,7 +32,7 @@ class CheckstyleKBeanTest {
 
     @BeforeAll
     static void beforeAll() {
-        assumeFalse(JkUtilsSystem.IS_WINDOWS, "Runs the 'jeka' shell script");
+        assumeFalse(JkOs.isWindows(), "Runs the 'jeka' shell script");
         jekaCmd = JkLocator.getJekaJarPath().getParent().resolve("jeka");
         assertTrue(Files.exists(jekaCmd), "No jeka command found at " + jekaCmd);
         pluginClasses = Paths.get(".jeka-work/jeka-src-classes").toAbsolutePath();
@@ -100,8 +99,8 @@ class CheckstyleKBeanTest {
         return JkProcess.of(jekaCmd.toString())
                 .setWorkingDir(baseDir)
                 .addParams("-cp=" + pluginClasses)
-                .addParams(JkUtilsString.parseCommandline(cmdLine))
-                .setEnv("jeka.distrib.location", jekaCmd.getParent().toString())
+                .addParamsAsCmdLine(cmdLine)
+                .addEnv("jeka.distrib.location", jekaCmd.getParent().toString())
                 .setDestroyAtJvmShutdown(true)
                 .setLogCommand(false)
                 .setLogWithJekaDecorator(false)

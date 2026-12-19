@@ -3,7 +3,7 @@ package _dev.test;
 import dev.jeka.core.api.depmanagement.JkRepo;
 import dev.jeka.core.api.depmanagement.resolution.JkDependencyResolver;
 import dev.jeka.core.api.file.JkPathTreeSet;
-import dev.jeka.core.tool.JkException;
+import dev.jeka.core.api.system.JkException;
 import dev.jeka.plugins.checkstyle.JkCheckstyle;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
