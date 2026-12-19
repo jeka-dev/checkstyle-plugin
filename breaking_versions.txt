@@ -2,3 +2,5 @@
 ## 2.4.0.RC11 : 0.9.0.RELEASE   (remove this comment and leading '##' to be effective)
 # JeKa 0.11.77 finds only the KBeans declared in META-INF/jeka-kbeans (jeka-dev/jeka#464)
 0.11.75-0 : 0.11.77
+# JeKa 0.12 made the JkUtils* classes internal and renamed the base KBean to jekasrc
+0.11.80-0 : 0.12.0

@@ -16,6 +16,7 @@
 
 package dev.jeka.plugins.checkstyle;
 
+import dev.jeka.core.api.system.JkLocator;
 import dev.jeka.core.api.depmanagement.JkDepSuggest;
 import dev.jeka.core.api.file.JkPathTreeSet;
 import dev.jeka.core.api.project.JkProject;
@@ -24,7 +25,7 @@ import dev.jeka.core.tool.JkDoc;
 import dev.jeka.core.tool.JkDocUrl;
 import dev.jeka.core.tool.JkPostInit;
 import dev.jeka.core.tool.KBean;
-import dev.jeka.core.tool.builtins.base.BaseKBean;
+import dev.jeka.core.tool.builtins.jekasrc.JekasrcKBean;
 import dev.jeka.core.tool.builtins.project.ProjectKBean;
 
 @JkDoc("""
@@ -61,9 +62,9 @@ public class CheckstyleKBean extends KBean {
         if (getRunbase().getBuildableKBeanClass() == ProjectKBean.class) {
             check(load(ProjectKBean.class).project);
         } else {
-            BaseKBean baseKBean = load(BaseKBean.class);
-            checkstyle().run(getBaseDir(), JkPathTreeSet.of(baseKBean.getAppSources()),
-                    getBaseDir().resolve(JkConstants.OUTPUT_PATH).resolve("checkstyle"));
+            JekasrcKBean jekasrcKBean = load(JekasrcKBean.class);
+            checkstyle().run(getBaseDir(), JkPathTreeSet.of(jekasrcKBean.getAppSources()),
+                    getBaseDir().resolve(JkLocator.OUTPUT_PATH).resolve("checkstyle"));
         }
     }
 

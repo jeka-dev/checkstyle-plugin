@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/checkstyle-plugin/main.yml?branch=master)](https://github.com/jeka-dev/checkstyle-plugin/actions/workflows/main.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/dev.jeka/checkstyle-plugin)](https://central.sonatype.com/artifact/dev.jeka/checkstyle-plugin)
-[![JeKa](https://img.shields.io/badge/JeKa-0.11.80-blue)](https://jeka.dev)
+[![JeKa](https://img.shields.io/badge/JeKa-0.12.0-blue)](https://jeka.dev)
 [![License](https://img.shields.io/github/license/jeka-dev/checkstyle-plugin)](LICENSE)
 
 Run [Checkstyle](https://checkstyle.org) on JeKa projects.
@@ -10,14 +10,14 @@ Run [Checkstyle](https://checkstyle.org) on JeKa projects.
 The `checkstyle` KBean checks the main Java sources of a `project` (or of a `base`), prints the violations, writes XML
 and HTML reports, and fails the build when there are too many violations.
 
-*This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.83.*
+*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
 
 ## How to Use
 
 Add the plugin and activate it in the *jeka.properties* file of your project:
 
 ```properties
-jeka.classpath=dev.jeka:checkstyle-plugin:0.11.80-0
+jeka.classpath=dev.jeka:checkstyle-plugin:0.12.0-0
 @checkstyle=on
 ```
 
@@ -98,7 +98,7 @@ Run `jeka checkstyle: --doc` for the KBean documentation.
 - **project** (`@project=on`, or a `src` dir): the main Java sources (`src/main/java` by default). Generated sources and
   test sources are not checked. The check is added to the project quality checks, run by `project: build` and
   `project: checkQuality`.
-- **base** (`@base=on`): the Java files of `jeka-src`, except those in dirs starting with `_` (as `_dev`), which are
+- **base** (`@jekasrc=on`): the Java files of `jeka-src`, except those in dirs starting with `_` (as `_dev`), which are
   not part of the application. A base has no quality-check phase: run `jeka checkstyle: check`.
 
 ### Reports
@@ -152,14 +152,14 @@ class Build extends KBean {
 - [samples/base-failing](samples/base-failing): a base with the default configuration. `jeka checkstyle: check` fails
   with 11 warnings; `jeka checkstyle: check failOnViolation=false` only prints them.
 
-The samples use the plugin classes of this repo: build them first with `./jeka base: pack` at the repo root. From a
-sample dir, run `../../jeka -Djeka.version=0.11.80 project: build` (the `jeka` script doesn't read the
+The samples use the plugin classes of this repo: build them first with `./jeka jekasrc: pack` at the repo root. From a
+sample dir, run `../../jeka -Djeka.version=0.12.0 project: build` (the `jeka` script doesn't read the
 `jeka.version` of the repo root).
 
 ## Build this Repo
 
 ```shell
-./jeka base: test pack
+./jeka jekasrc: test pack
 ```
 
 Tests downloading Checkstyle run only with the environment variable `JEKA_RUN_SLOW_TEST=true`, as on CI.
