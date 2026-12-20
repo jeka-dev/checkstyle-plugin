@@ -153,8 +153,7 @@ class Build extends KBean {
   with 11 warnings; `jeka checkstyle: check failOnViolation=false` only prints them.
 
 The samples use the plugin classes of this repo: build them first with `./jeka jekasrc: pack` at the repo root. From a
-sample dir, run `../../jeka -Djeka.version=0.12.0 project: build` (the `jeka` script doesn't read the
-`jeka.version` of the repo root).
+sample dir, run `jeka project: build`.
 
 ## Build this Repo
 
