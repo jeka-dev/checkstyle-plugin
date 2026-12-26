@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/jeka-dev/jeka/master/docs/images/plugins/checkstyle.png" alt="Checkstyle + JeKa" width="360">
+
 # Checkstyle plugin for JeKa
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/checkstyle-plugin/main.yml?branch=master)](https://github.com/jeka-dev/checkstyle-plugin/actions/workflows/main.yml)
