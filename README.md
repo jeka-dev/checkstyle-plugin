@@ -23,6 +23,10 @@ jeka.classpath=dev.jeka:checkstyle-plugin:0.12.0-0
 @checkstyle=on
 ```
 
+`@checkstyle=on` [initializes the
+plugin](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) automatically, on every
+run of `jeka`: Checkstyle runs with the quality checks of the project.
+
 Then:
 
 - `jeka project: build` cleans, compiles, tests, packs, then runs the quality checks, now including Checkstyle;
