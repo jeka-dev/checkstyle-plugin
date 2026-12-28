@@ -14,6 +14,19 @@ and HTML reports, and fails the build when there are too many violations.
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
 
+## Initialization
+
+**Optional.** Its own methods work without it. Initialize the plugin to run it as part of the project build. Either:
+
+- add `@checkstyle=on` to *jeka.properties*, to [initialize it](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) on every run of `jeka`;
+- or name it on the command line, to initialize it for that run only: `jeka project: build checkstyle:`.
+
+| Command | Without initialization | With initialization |
+|---|---|---|
+| `jeka checkstyle: check` | Runs Checkstyle. | Same. |
+| `jeka project: checkQuality` | Doesn't run Checkstyle. | Runs Checkstyle. |
+| `jeka project: build` | Doesn't run Checkstyle. | Runs Checkstyle, after the tests and the packaging. |
+
 ## How to Use
 
 Add the plugin and activate it in the *jeka.properties* file of your project:
@@ -23,9 +36,7 @@ jeka.classpath=dev.jeka:checkstyle-plugin:0.12.0-0
 @checkstyle=on
 ```
 
-`@checkstyle=on` [initializes the
-plugin](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) automatically, on every
-run of `jeka`: Checkstyle runs with the quality checks of the project.
+`@checkstyle=on` is optional: see [Initialization](#initialization).
 
 Then:
 
