@@ -31,7 +31,7 @@ import dev.jeka.core.tool.builtins.project.ProjectKBean;
 @JkDoc("""
         Checks Java coding style with Checkstyle.
 
-        Checks the main Java sources of the 'project' KBean, or of the 'base' KBean when there is no project.
+        Checks the main Java sources of the 'project' KBean, or the code of 'jeka-src' (KBean 'jekasrc') when there is no project.
         For a project, the check is added to its quality checks, run by 'project: build' and 'project: checkQuality'.
         Checkstyle is downloaded on first use. Reports are written in 'jeka-output/checkstyle'.""")
 @JkDocUrl("https://github.com/jeka-dev/checkstyle-plugin")
@@ -39,7 +39,7 @@ public class CheckstyleKBean extends KBean {
 
     @JkDoc("Version of Checkstyle to run, resolved against 'com.puppycrawl.tools:checkstyle'.")
     @JkDepSuggest(versionOnly = true, hint = "com.puppycrawl.tools:checkstyle:")
-    public String version = JkCheckstyle.DEFAULT_VERSION;
+    public String checkstyleVersion = JkCheckstyle.DEFAULT_VERSION;
 
     @JkDoc("Checkstyle configuration: a file path relative to the base dir, or a configuration shipped with " +
             "Checkstyle ('/google_checks.xml' or '/sun_checks.xml'). " +
@@ -57,7 +57,7 @@ public class CheckstyleKBean extends KBean {
     @JkDoc("If true, an HTML report is written next to the XML one.")
     public boolean htmlReport = true;
 
-    @JkDoc("Checks the main Java sources of the project, or of the base when there is no project.")
+    @JkDoc("Checks the main Java sources of the project, or the code of jeka-src when there is no project.")
     public void check() {
         if (getRunbase().getBuildableKBeanClass() == ProjectKBean.class) {
             check(load(ProjectKBean.class).project);
@@ -82,7 +82,7 @@ public class CheckstyleKBean extends KBean {
 
     private JkCheckstyle checkstyle() {
         return JkCheckstyle.of(getRunbase().getDependencyResolver())
-                .setVersion(version)
+                .setVersion(checkstyleVersion)
                 .setConfig(configFile)
                 .setFailOnViolation(failOnViolation)
                 .setMaxWarnings(maxWarnings)
