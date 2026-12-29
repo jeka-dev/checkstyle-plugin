@@ -29,7 +29,7 @@ and HTML reports, and fails the build when there are too many violations.
 
 ## Configuration
 
-Add the plugin and activate it in the *jeka.properties* file of your project:
+Add the plugin and initialize it in the *jeka.properties* file of your project:
 
 ```properties
 jeka.classpath=dev.jeka:checkstyle-plugin:0.12.0-0
