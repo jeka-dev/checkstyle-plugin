@@ -9,7 +9,7 @@
 
 Run [Checkstyle](https://checkstyle.org) on JeKa projects.
 
-The `checkstyle` KBean checks the main Java sources of a `project` (or of a `base`), prints the violations, writes XML
+The `checkstyle` KBean checks the main Java sources of a `project` (or the code of `jeka-src`, without project), prints the violations, writes XML
 and HTML reports, and fails the build when there are too many violations.
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
@@ -94,11 +94,13 @@ reports warnings only.
 
 | Property | Default | Description |
 |---|---|---|
-| `@checkstyle.version` | `14.5.0` | Checkstyle version, resolved against `com.puppycrawl.tools:checkstyle`. Checkstyle 11+ needs Java 17+, 13+ Java 21+. |
+| `@checkstyle.checkstyleVersion` | `14.5.0` | Checkstyle version, resolved against `com.puppycrawl.tools:checkstyle`. Checkstyle 11+ needs Java 17+, 13+ Java 21+. |
 | `@checkstyle.configFile` | see above | File path relative to the base dir, or `/google_checks.xml` or `/sun_checks.xml`. |
 | `@checkstyle.failOnViolation` | `true` | If `false`, violations are only printed. |
 | `@checkstyle.maxWarnings` | `0` | Number of warnings tolerated before failing. |
 | `@checkstyle.htmlReport` | `true` | Also writes an HTML report. |
+
+With version `0.12.0-0` or older, `checkstyleVersion` is named `version`.
 
 Properties can also be passed on the command line: `jeka checkstyle: check failOnViolation=false`.
 
@@ -108,7 +110,7 @@ Run `jeka checkstyle: --doc` for the KBean documentation.
 
 | Command | Description |
 |---|---|
-| `checkstyle: check` | Checks the main Java sources of the project, or of the base when there is no project. |
+| `checkstyle: check` | Checks the main Java sources of the project, or the code of `jeka-src` when there is no project. |
 
 ## What Is Checked
 
