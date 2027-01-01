@@ -12,7 +12,7 @@ Run [Checkstyle](https://checkstyle.org) on JeKa projects.
 The `checkstyle` KBean checks the main Java sources of a `project` (or the code of `jeka-src`, without project), prints the violations, writes XML
 and HTML reports, and fails the build when there are too many violations.
 
-*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
+*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.5.*
 
 ## Initialization
 
@@ -32,7 +32,7 @@ and HTML reports, and fails the build when there are too many violations.
 Add the plugin and initialize it in the *jeka.properties* file of your project:
 
 ```properties
-jeka.classpath=dev.jeka:checkstyle-plugin:0.12.0-0
+jeka.classpath=dev.jeka:checkstyle-plugin:0.12.5-0
 @checkstyle=on
 ```
 
